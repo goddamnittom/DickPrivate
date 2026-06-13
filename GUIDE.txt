@@ -1,0 +1,184 @@
+================================================================================
+  OSINT USERNAME RESEARCH TOOL v1.0 — Setup & Usage Guide
+================================================================================
+
+This tool checks a username across 900+ websites to find existing profiles.
+It also supports reverse image search across 6 search engines.
+
+
+--------------------------------------------------------------------------------
+1. SETUP
+--------------------------------------------------------------------------------
+
+No installation required. Just keep both files in the same directory:
+
+    your-folder/
+    ├── osint_username_tool.py   (the main script)
+    ├── sites.json               (903 site database)
+    └── GUIDE.txt                (this file)
+
+Requirement: Python 3.8 or later.
+
+
+--------------------------------------------------------------------------------
+2. QUICK START
+--------------------------------------------------------------------------------
+
+    python osint_username_tool.py johnsmith
+
+This scans all 903 sites and reports:
+
+    [FOUND]       Profile was found (green)
+    [POSSIBLE]    Server blocked but profile likely exists (yellow)
+    [NOT FOUND]   No profile or 404 (gray)
+    [ERROR]       Server error or timeout (red)
+
+
+--------------------------------------------------------------------------------
+3. EXPORTING RESULTS
+--------------------------------------------------------------------------------
+
+    --export-html FILE     Styled HTML report (opens in browser)
+    --export-txt  FILE     Plain text report
+    --export-csv  FILE     CSV for spreadsheets
+    --export-json FILE     Structured JSON data
+
+Examples:
+
+    python osint_username_tool.py johnsmith --export-html report.html
+    python osint_username_tool.py johnsmith --export-txt results.txt
+
+
+--------------------------------------------------------------------------------
+4. FILTERING BY CATEGORY
+--------------------------------------------------------------------------------
+
+    --filter CATEGORY      Comma-separated list of categories
+
+Examples:
+
+    python osint_username_tool.py johnsmith --filter Social
+    python osint_username_tool.py johnsmith --filter "Social,Gaming,Programming"
+
+Common categories: Social, Gaming, Programming, Forum, Crypto, Video, Music,
+Shopping, Art, Education
+
+
+--------------------------------------------------------------------------------
+5. PERFORMANCE TUNING
+--------------------------------------------------------------------------------
+
+    --threads [1-100]     Concurrent checks (default: 20)
+    --timeout  [3-30]     Seconds to wait per site (default: 15)
+    --no-verify           Disable SSL verification
+
+Examples:
+
+    # Fast scan — more threads, shorter timeout
+    python osint_username_tool.py johnsmith --threads 50 --timeout 10
+
+    # Thorough scan — fewer threads, longer timeout
+    python osint_username_tool.py johnsmith --threads 20 --timeout 30
+
+    # Fix SSL handshake errors on some sites
+    python osint_username_tool.py johnsmith --no-verify
+
+
+--------------------------------------------------------------------------------
+6. REVERSE IMAGE SEARCH
+--------------------------------------------------------------------------------
+
+Search an image across 6 engines:
+
+    Google Lens, TinEye, Yandex Images, Bing Images, SauceNAO, IQDB
+
+    --reverse-image PATH      Local file or URL of the image
+    --search-engines LIST     Specific engines (default: all 6)
+    --no-browser              Print URLs without opening browser
+    --export-image-urls FILE  Save search URLs to a text file
+
+Examples:
+
+    # Search a URL across all 6 engines
+    python osint_username_tool.py --reverse-image "https://example.com/photo.jpg"
+
+    # Search a local file (auto-uploaded to catbox.moe)
+    python osint_username_tool.py --reverse-image ~/Pictures/photo.png
+
+    # Print URLs only, don't open browser
+    python osint_username_tool.py --reverse-image photo.jpg --no-browser
+
+    # Use specific engines
+    python osint_username_tool.py --reverse-image photo.jpg --search-engines google,saucenao
+
+    # Save search URLs to a file
+    python osint_username_tool.py --reverse-image photo.jpg --export-image-urls urls.txt
+
+    # Combine username scan + image search
+    python osint_username_tool.py johnsmith --reverse-image photo.jpg --export-html report.html
+
+
+--------------------------------------------------------------------------------
+7. PROXY SUPPORT
+--------------------------------------------------------------------------------
+
+    --proxy URL              Proxy server address
+    --proxy-username USER    Proxy username
+    --proxy-password PASS    Proxy password (prompted if omitted)
+
+Examples:
+
+    python osint_username_tool.py johnsmith --proxy http://127.0.0.1:8080
+    python osint_username_tool.py johnsmith --proxy http://127.0.0.1:8080 --proxy-username user
+
+
+--------------------------------------------------------------------------------
+8. UNDERSTANDING THE OUTPUT
+--------------------------------------------------------------------------------
+
+    ===========================================
+       OSINT USERNAME RESEARCH TOOL v1.0
+    ===========================================
+
+    [+] Loaded 903 sites from database
+
+    [FOUND]     GitHub: https://github.com/johnsmith
+    [POSSIBLE]  LinkedIn: blocked by anti-bot (HTTP 999)
+    [NOT FOUND] SomeSite: 404
+    [ERROR]     SlowSite: timed out
+
+    ============================================
+    RESULTS
+    ============================================
+    FOUND:      548
+    POSSIBLE:   108
+    NOT FOUND:  220
+    ERRORS:     27
+    -------------------------------------------
+    TOTAL:      903
+    -------------------------------------------
+    Scan duration: 4m 32s
+    ============================================
+
+
+--------------------------------------------------------------------------------
+9. QUICK REFERENCE
+--------------------------------------------------------------------------------
+
+    # Minimal check
+    python osint_username_tool.py username
+
+    # Full report
+    python osint_username_tool.py username --threads 50 --timeout 15 --export-html report.html --export-txt results.txt
+
+    # Category filter
+    python osint_username_tool.py username --filter "Social,Video" --threads 30
+
+    # Image search only
+    python osint_username_tool.py --reverse-image image.jpg --no-browser
+
+    # Combined — username + image search + exports
+    python osint_username_tool.py username --reverse-image image.jpg --export-html report.html --export-image-urls urls.txt
+
+    # Get full help
+    python osint_username_tool.py --help
